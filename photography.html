@@ -1,19 +1,12 @@
 <!doctype html>
-<!--
-  REFERENCE IMPLEMENTATION (source of truth) for the SECOND PAGE: the shared layout used by all
-  six section pages. This file shows the "BYU Adlab" placeholder page. The other five pages are
-  IDENTICAL except for: (1) the h1 text, (2) the color strip, (3) which nav title is underlined.
-  Port it into the existing site's stack and keep every value exactly.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photography | Maija Grayson Portfolio</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-
 <header class="hdr">
   <a class="wordmark" href="/">MAIJA GRAYSON</a>
   <div class="subline">Content Creator, Videographer, Photographer</div>
@@ -23,21 +16,24 @@
     </svg>
   </a>
 </header>
-
 <nav class="nav" aria-label="Portfolio sections">
-  <a href="byu-adlab.html">BYU Adlab</a>
-  <a href="videography.html">Videography</a>
-  <a href="photography.html" aria-current="page">Photography</a>
-  <a href="passion-project.html">Passion Project</a>
-  <a href="about-me.html">About Me</a>
-  <a href="log-book.html">Log Book</a>
+  <a href="/adlab">BYU Adlab</a>
+  <a href="/videography">Videography</a>
+  <a href="/photography" aria-current="page">Photography</a>
+  <a href="/passion-project">Passion Project</a>
+  <a href="/about">About Me</a>
+  <a href="/logbook">Log Book</a>
 </nav>
 <div class="strip strip-photography"></div>
-
-<main class="body">
-  <h1>Photography</h1>
-  <p>Placeholder page. Work coming soon.</p>
-</main>
-
+<main class="page" id="page" data-section="photography"></main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-control lightbox-close" id="lightbox-close" type="button">Close</button>
+  <button class="lightbox-control lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">Prev</button>
+  <button class="lightbox-control lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">Next</button>
+  <div class="lightbox-frame" id="lightbox-frame"></div>
+  <div class="lightbox-control lightbox-count nn" id="lightbox-count" aria-live="polite"></div>
+</div>
+<script src="/content/sections.js"></script>
+<script src="/sections.js"></script>
 </body>
 </html>

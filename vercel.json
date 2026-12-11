@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/adlab", "destination": "/byu-adlab.html" },
+    { "source": "/videography", "destination": "/videography.html" },
+    { "source": "/photography", "destination": "/photography.html" },
+    { "source": "/passion-project", "destination": "/passion-project.html" },
+    { "source": "/about", "destination": "/about-me.html" },
+    { "source": "/logbook", "destination": "/log-book.html" }
+  ]
+}
