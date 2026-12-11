@@ -4,8 +4,6 @@
   color-scheme: light;
   --paper: #f5f3f0;
   --ink: #11100f;
-  --green-tape: #b4bd98;
-  --pink-tape: #e9a3aa;
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'DM Sans', Arial, sans-serif;
 }
@@ -24,20 +22,11 @@ a:focus-visible { outline: 3px solid #3f705e; outline-offset: 5px; border-radius
 
 .home-scene { position: relative; width: min(1366px, 100%); flex: 1; min-height: 590px; margin: 0 auto; }
 .polaroid-wall { position: absolute; inset: 0; }
-.polaroid { --tilt: 0deg; position: absolute; display: block; width: clamp(132px, 15vw, 204px); aspect-ratio: 121 / 143; color: var(--ink); background: url('images/polaroid.png') center / 100% 100% no-repeat; filter: drop-shadow(0 5px 4px rgb(0 0 0 / .18)); text-decoration: none; transform: rotate(var(--tilt)); transition: transform .2s ease, filter .2s ease; }
+.polaroid { --tilt: 0deg; position: absolute; display: block; width: clamp(132px, 15vw, 204px); aspect-ratio: 121 / 143; color: var(--ink); text-decoration: none; transform: rotate(var(--tilt)); transition: transform .2s ease, filter .2s ease; }
 .polaroid:hover { transform: rotate(0deg) translateY(-5px) scale(1.025); filter: drop-shadow(0 10px 9px rgb(0 0 0 / .2)); z-index: 5; }
+.polaroid-art { display: block; width: 100%; height: 100%; object-fit: fill; }
 .tilt-left { --tilt: -4deg; }
 .tilt-right { --tilt: 3deg; }
-.photo-window { position: absolute; left: 10%; top: 7%; width: 79%; height: 69%; overflow: hidden; background: #e2ded9; }
-.photo-window img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.polaroid-about .photo-window img { object-position: 52% 42%; }
-.polaroid-caption { position: absolute; left: 5%; right: 5%; top: 80%; text-align: center; font-size: clamp(10px, 1.25vw, 15px); line-height: 1.1; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
-.pin { position: absolute; z-index: 2; width: 13px; height: 13px; border-radius: 50% 50% 45% 45%; top: -8px; left: calc(50% - 6px); background: var(--pin-color); box-shadow: inset -2px -2px 2px rgb(0 0 0 / .18), 0 1px 2px rgb(0 0 0 / .25); }
-.pin::after { content: ''; position: absolute; width: 1px; height: 9px; left: 6px; top: 11px; background: #777; transform: rotate(-8deg); }
-.pin-green { --pin-color: #55be17; }
-.pin-teal { --pin-color: #3f8b73; }
-.pin-coral { --pin-color: #ef5038; }
-.pin-purple { --pin-color: #ad36a8; }
 .polaroid-passion { left: 2.6%; top: 24%; width: clamp(138px, 14vw, 185px); }
 .polaroid-adlab { left: 19%; top: 2%; width: clamp(145px, 14vw, 190px); }
 .polaroid-logbook { left: 21.5%; top: 39%; width: clamp(145px, 14vw, 190px); }
@@ -46,10 +35,8 @@ a:focus-visible { outline: 3px solid #3f705e; outline-offset: 5px; border-radius
 .polaroid-photo { right: 3.3%; top: 7%; width: clamp(155px, 14.5vw, 198px); }
 
 .intro { position: absolute; z-index: 3; top: 72%; left: 50%; width: min(500px, 88vw); transform: translateX(-50%); text-align: center; }
-.intro h1, .intro .role { margin: 0 auto; font-family: var(--sans); text-transform: uppercase; font-weight: 800; }
-.intro h1 { width: max-content; max-width: 100%; padding: 6px 20px 7px; font-size: clamp(30px, 4.2vw, 45px); line-height: 1.12; letter-spacing: -.045em; background: url('images/green tape.png') center / 100% 100% no-repeat; mix-blend-mode: multiply; }
-.intro h1 span, .intro .role span { mix-blend-mode: normal; }
-.intro .role { width: max-content; max-width: 100%; margin-top: 12px; padding: 10px 23px; font-size: clamp(10px, 1.12vw, 13px); line-height: 1.2; letter-spacing: .045em; background: url('images/pink tape.png') center / 100% 100% no-repeat; mix-blend-mode: multiply; }
+.intro h1 { margin: 0 auto; width: 100%; }
+.intro-art { display: block; width: 100%; height: auto; }
 .home-footer { min-height: 70px; padding: 12px 16px 25px; text-align: center; }
 .home-footer a { text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .home-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -85,8 +72,6 @@ a:focus-visible { outline: 3px solid #3f705e; outline-offset: 5px; border-radius
   .polaroid-video { left: 55%; top: 43%; }
   .polaroid-photo { right: 4%; top: 25%; }
   .intro { top: 76%; }
-  .intro h1 { font-size: clamp(31px, 9vw, 43px); padding-inline: 15px; }
-  .intro .role { font-size: clamp(10px, 2.8vw, 13px); padding-inline: 16px; }
   .home-footer a { font-size: 12px; }
   .site-header { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 13px 0 15px; }
   .site-header .brand { order: 0; }
