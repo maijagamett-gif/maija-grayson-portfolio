@@ -1,7 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="Photography portfolio page for Maija Grayson." /><title>Photography | Maija Grayson</title><link rel="stylesheet" href="styles.css" /></head>
-<body class="section-page"><header class="site-header">
-  <nav class="site-nav site-nav-left" aria-label="Primary navigation"><a href="byu-adlab.html">BYU Adlab</a><a href="videography.html">Videography</a><a href="photography.html" aria-current="page">Photography</a></nav>
-  <a class="brand" href="index.html" aria-label="Maija Grayson Portfolio home"><span class="brand-mark" aria-hidden="true">MG</span><span class="brand-name">Maija Grayson Portfolio</span></a>
-  <nav class="site-nav site-nav-right" aria-label="Primary navigation"><a href="passion-project.html">Passion Project</a><a href="about-me.html">About Me</a><a href="log-book.html">Log Book</a></nav>
-</header><main class="blank-page-space" aria-label="Photography page"></main></body></html>
+<!--
+  REFERENCE IMPLEMENTATION (source of truth) for the SECOND PAGE: the shared layout used by all
+  six section pages. This file shows the "BYU Adlab" placeholder page. The other five pages are
+  IDENTICAL except for: (1) the h1 text, (2) the color strip, (3) which nav title is underlined.
+  Port it into the existing site's stack and keep every value exactly.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography | Maija Grayson Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hdr">
+  <a class="wordmark" href="/">MAIJA GRAYSON</a>
+  <div class="subline">Content Creator, Videographer, Photographer</div>
+  <a class="ig" href="https://instagram.com/maijagrayson" aria-label="Instagram" target="_blank" rel="noopener">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1A1A1A" stroke-width="2.4" aria-hidden="true">
+      <rect x="3" y="3" width="24" height="24" rx="7"/><circle cx="15" cy="15" r="5.5"/><circle cx="22" cy="8" r="1.4" fill="#1A1A1A" stroke="none"/>
+    </svg>
+  </a>
+</header>
+
+<nav class="nav" aria-label="Portfolio sections">
+  <a href="byu-adlab.html">BYU Adlab</a>
+  <a href="videography.html">Videography</a>
+  <a href="photography.html" aria-current="page">Photography</a>
+  <a href="passion-project.html">Passion Project</a>
+  <a href="about-me.html">About Me</a>
+  <a href="log-book.html">Log Book</a>
+</nav>
+<div class="strip strip-photography"></div>
+
+<main class="body">
+  <h1>Photography</h1>
+  <p>Placeholder page. Work coming soon.</p>
+</main>
+
+</body>
+</html>
