@@ -1,10 +1,17 @@
 {
+  "outputDirectory": ".",
   "rewrites": [
+    { "source": "/studio", "destination": "/studio.html" },
     { "source": "/adlab", "destination": "/byu-adlab.html" },
     { "source": "/videography", "destination": "/videography.html" },
     { "source": "/photography", "destination": "/photography.html" },
     { "source": "/passion-project", "destination": "/passion-project.html" },
     { "source": "/about", "destination": "/about-me.html" },
-    { "source": "/logbook", "destination": "/log-book.html" }
+    { "source": "/logbook", "destination": "/log-book.html" },
+    { "source": "/media/(.*)", "destination": "/public/media/$1" }
+  ],
+  "headers": [
+    { "source": "/studio", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/studio.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ]
 }

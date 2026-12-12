@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  REFERENCE IMPLEMENTATION (source of truth) for Maija Grayson's new HOME PAGE.
+  Port this into the existing site's stack (framework, router, components). Keep every
+  number, color, font, timing and string EXACTLY as written here.
+  Designed at 1440 x 900 (desktop). All px values below are the design values.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maija Grayson Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hdr">
+  <a class="wordmark" href="/">MAIJA GRAYSON</a>
+  <div class="subline">Content Creator, Videographer, Photographer</div>
+  <a class="ig" href="https://instagram.com/maijagrayson" aria-label="Instagram" target="_blank" rel="noopener">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1A1A1A" stroke-width="2.4" aria-hidden="true">
+      <rect x="3" y="3" width="24" height="24" rx="7"/><circle cx="15" cy="15" r="5.5"/><circle cx="22" cy="8" r="1.4" fill="#1A1A1A" stroke="none"/>
+    </svg>
+  </a>
+</header>
+
+<main class="stage">
+  <section class="card">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="star" aria-hidden="true">✦</span>
+    <h1>Hi, I’m Maija!</h1>
+    <p>Currently a student in the creative advertising program at BYU. Here is my work!</p>
+  </section>
+
+  <!-- href values: map each to the site's EXISTING page for that section -->
+  <nav class="cols" aria-label="Portfolio sections">
+    <a class="c c1" href="/adlab">         <span class="nn"><span>01</span><span>BYU Adlab</span></span><img class="photo p1" src="/assets/covers/cover-byu-adlab.jpg" alt="" loading="eager" decoding="async"></a>
+    <a class="c c2" href="/videography">   <span class="nn"><span>02</span><span>Videography</span></span><img class="photo p2" src="/assets/covers/cover-videography.jpg" alt="" loading="eager" decoding="async"></a>
+    <a class="c c3" href="/photography">   <span class="nn"><span>03</span><span>Photography</span></span><img class="photo p3" src="/assets/covers/cover-photography.jpg" alt="" loading="eager" decoding="async"></a>
+    <a class="c c4" href="/passion-project"><span class="nn"><span>04</span><span>Passion Project</span></span><img class="photo p4" src="/assets/covers/cover-passion-project.jpg" alt="" loading="eager" decoding="async"></a>
+    <a class="c c5" href="/about">         <span class="nn"><span>05</span><span>About Me</span></span><img class="photo p5" src="/assets/covers/cover-about-me.jpg" alt="" loading="eager" decoding="async"></a>
+    <a class="c c6" href="/logbook">       <span class="nn"><span>06</span><span>Log Book</span></span><img class="photo p6" src="/assets/covers/cover-log-book.jpg" alt="" loading="eager" decoding="async"></a>
+  </nav>
+</main>
+
+</body>
+</html>

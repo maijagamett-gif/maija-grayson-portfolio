@@ -4,16 +4,16 @@
  */
 window.MAIJA_CONTENT = {
   colors: {
-    red: '#E63B2E', orange: '#F47321', yellow: '#F5C518',
-    pink: '#F391B5', teal: '#1FA79E', cobalt: '#2D56D6'
+    red: '#CE5A43', orange: '#F09367', yellow: '#D9B552',
+    pink: '#F0A599', teal: '#889063', cobalt: '#6A1F3A'
   },
   sections: [
-    { id: 'adlab', title: 'BYU Adlab', route: '/adlab', color: '#E63B2E' },
-    { id: 'videography', title: 'Videography', route: '/videography', color: '#F47321' },
-    { id: 'photography', title: 'Photography', route: '/photography', color: '#F5C518' },
-    { id: 'passion-project', title: 'Passion Project', route: '/passion-project', color: '#F391B5' },
-    { id: 'about', title: 'About Me', route: '/about', color: '#1FA79E' },
-    { id: 'logbook', title: 'Log Book', route: '/logbook', color: '#2D56D6' }
+    { id: 'adlab', title: 'BYU Adlab', route: '/adlab', color: '#CE5A43' },
+    { id: 'videography', title: 'Videography', route: '/videography', color: '#F09367' },
+    { id: 'photography', title: 'Photography', route: '/photography', color: '#D9B552' },
+    { id: 'passion-project', title: 'Passion Project', route: '/passion-project', color: '#F0A599' },
+    { id: 'about', title: 'About Me', route: '/about', color: '#889063' },
+    { id: 'logbook', title: 'Log Book', route: '/logbook', color: '#6A1F3A' }
   ],
   labels: {
     aboutTitle: 'About Me', passionTitle: 'Passion Project', logTitle: 'What have I been up to?',
@@ -51,15 +51,15 @@ window.MAIJA_CONTENT = {
   /* Photo item: {src:'/images/example.jpg', alt:'Description', width:1200, height:1500}. */
   aboutText: "Hi, I’m [[Maija Grayson|name]]. My passion for videography and photography led me to join the [[creative advertising program|program]] at BYU. I gained a passion for creative work from my [[Finnish mother|mother]], who creates art inspired by Scandinavian work. Aside from photography and videography, I like to [[crochet|crochet]], knit, and go on [[outdoor adventures|outdoors]] with my [[husband|husband]], who is from Sweden. And when I have the time, I [[travel|travel]] everywhere. [[Scandinavian countries|scandi]] are always my top choice because of my Finnish heritage, but [[Greece|greece]] is also a top favorite, especially since I speak the Greek language.",
   aboutPhrases: {
-    name: { bg: '#E63B2E', fg: '#FFF9EC', src: '' },
-    program: { bg: '#F47321', fg: '#1A1A1A', src: '' },
-    mother: { bg: '#F5C518', fg: '#1A1A1A', src: '' },
-    crochet: { bg: '#F391B5', fg: '#1A1A1A', src: '' },
-    outdoors: { bg: '#1FA79E', fg: '#1A1A1A', src: '' },
-    husband: { bg: '#2D56D6', fg: '#FFF9EC', src: '' },
-    travel: { bg: '#E63B2E', fg: '#FFF9EC', src: '' },
-    scandi: { bg: '#F47321', fg: '#1A1A1A', src: '' },
-    greece: { bg: '#2D56D6', fg: '#FFF9EC', src: '' }
+    name: { bg: '#CE5A43', fg: '#FFF9EC', src: '' },
+    program: { bg: '#F09367', fg: '#1A1A1A', src: '' },
+    mother: { bg: '#D9B552', fg: '#1A1A1A', src: '' },
+    crochet: { bg: '#F0A599', fg: '#1A1A1A', src: '' },
+    outdoors: { bg: '#889063', fg: '#1A1A1A', src: '' },
+    husband: { bg: '#6A1F3A', fg: '#FFF9EC', src: '' },
+    travel: { bg: '#CE5A43', fg: '#FFF9EC', src: '' },
+    scandi: { bg: '#F09367', fg: '#1A1A1A', src: '' },
+    greece: { bg: '#6A1F3A', fg: '#FFF9EC', src: '' }
   },
   entries: [
     { project: 'Project Name One', role: 'Your Role Here', date: '2026-11-20', text: 'A paragraph about how the project went goes here. What you did, what you learned, what surprised you.', bts: [{ type: 'image', src: '' }, { type: 'image', src: '' }, { type: 'video', src: '' }] },

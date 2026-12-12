@@ -16,7 +16,7 @@
     </svg>
   </a>
 </header>
-<nav class="nav" aria-label="Portfolio sections">
+<nav class="nav" id="nav" aria-label="Portfolio sections">
   <a href="/adlab" aria-current="page">BYU Adlab</a>
   <a href="/videography">Videography</a>
   <a href="/photography">Photography</a>
@@ -26,12 +26,12 @@
 </nav>
 <div class="strip strip-adlab"></div>
 <main class="page" id="page" data-section="adlab"></main>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="lightbox-control lightbox-close" id="lightbox-close" type="button">Close</button>
-  <button class="lightbox-control lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">Prev</button>
-  <button class="lightbox-control lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">Next</button>
-  <div class="lightbox-frame" id="lightbox-frame"></div>
-  <div class="lightbox-control lightbox-count nn" id="lightbox-count" aria-live="polite"></div>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="ctl close" id="lightbox-close" type="button">Close</button>
+  <button class="ctl prev" id="lightbox-prev" type="button" aria-label="Previous photo">Prev</button>
+  <button class="ctl next" id="lightbox-next" type="button" aria-label="Next photo">Next</button>
+  <div class="frame" id="lightbox-frame"></div>
+  <div class="ctl count nn" id="lightbox-count" aria-live="polite"></div>
 </div>
 <script src="/content/sections.js"></script>
 <script src="/sections.js"></script>
