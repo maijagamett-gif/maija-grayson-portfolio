@@ -13,19 +13,21 @@ export default async function handler(req, res) {
   if (!requireStudio(req, res)) return;
   try {
     const body = req.body;
-    const extension = String(body?.pathname || '').toLowerCase().match(/\.[a-z0-9]+$/)?.[0];
-    const expected = types[extension];
-    if (!expected || body?.contentType !== expected || String(body.pathname).includes('..')) return res.status(400).json({ error: 'That file type is not supported. Use JPG, PNG, WebP, GIF, AVIF, MP4, MOV, or WebM.' });
-    const isVideo = expected.startsWith('video/');
     const jsonResponse = await handleUploadPresigned({
       body,
       request: req,
       getSignedToken: async pathname => {
-        if (!pathname.startsWith('media/') || pathname.length > 300) throw new Error('Invalid upload path.');
+        const cleanPath = String(pathname || '');
+        const extension = cleanPath.toLowerCase().match(/\.[a-z0-9]+$/)?.[0];
+        const expected = types[extension];
+        if (!expected || !cleanPath.startsWith('media/') || cleanPath.includes('..') || cleanPath.length > 300) {
+          throw new Error('That file type or upload path is not supported.');
+        }
+        const isVideo = expected.startsWith('video/');
         const maximumSizeInBytes = isVideo ? 500 * 1024 * 1024 : 20 * 1024 * 1024;
         return {
           token: await issueSignedToken({
-            pathname,
+            pathname: cleanPath,
             operations: ['put'],
             allowedContentTypes: [expected],
             maximumSizeInBytes,
