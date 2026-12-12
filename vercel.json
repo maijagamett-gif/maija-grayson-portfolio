@@ -1,5 +1,13 @@
 {
   "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.maijagrayson.com" }],
+      "destination": "https://maijagrayson.com/$1",
+      "statusCode": 308
+    }
+  ],
   "rewrites": [
     { "source": "/studio", "destination": "/studio.html" },
     { "source": "/adlab", "destination": "/byu-adlab.html" },
@@ -8,6 +16,15 @@
     { "source": "/passion-project", "destination": "/passion-project.html" },
     { "source": "/about", "destination": "/about-me.html" },
     { "source": "/logbook", "destination": "/log-book.html" },
+    { "source": "/favicon.ico", "destination": "/public/favicon.ico" },
+    { "source": "/icon.svg", "destination": "/public/icon.svg" },
+    { "source": "/icon-192.png", "destination": "/public/icon-192.png" },
+    { "source": "/icon-512.png", "destination": "/public/icon-512.png" },
+    { "source": "/apple-touch-icon.png", "destination": "/public/apple-touch-icon.png" },
+    { "source": "/og-image.jpg", "destination": "/public/og-image.jpg" },
+    { "source": "/site.webmanifest", "destination": "/public/site.webmanifest" },
+    { "source": "/robots.txt", "destination": "/public/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/public/sitemap.xml" },
     { "source": "/media/(.*)", "destination": "/public/media/$1" }
   ],
   "headers": [

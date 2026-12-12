@@ -1,12 +1,15 @@
 import crypto from 'node:crypto';
-import { blobReady, createSession, originAllowed, setCookie } from '../../lib/studio.js';
+import { blobReady, createSession, originAllowed, setCookie, validSession } from '../../lib/studio.js';
 
 const attempts = new Map();
 const digest = value => crypto.createHash('sha256').update(value).digest();
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return res.status(200).json({ configured: Boolean(process.env.ADMIN_PASSWORD && process.env.SESSION_SECRET), storage: blobReady() });
+  if (req.method === 'GET') {
+    if (!validSession(req)) return res.status(401).json({ error: 'Please log in.' });
+    return res.status(200).json({ configured: Boolean(process.env.ADMIN_PASSWORD && process.env.SESSION_SECRET), storage: blobReady() });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
   if (!originAllowed(req)) return res.status(403).json({ error: 'This request could not be verified.' });
   if (!process.env.ADMIN_PASSWORD || !process.env.SESSION_SECRET) return res.status(503).json({ error: "Studio isn't set up yet. Add ADMIN_PASSWORD and SESSION_SECRET in Vercel." });
