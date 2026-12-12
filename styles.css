@@ -205,3 +205,103 @@ body.lightbox-open{overflow:hidden}
   .lightbox-frame{max-width:92vw}.lightbox-prev{left:4px}.lightbox-next{right:4px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+
+/* ===== V4 reference refinements ===== */
+/* Home column photo covers. The colored overlay remains the dominant layer. */
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;pointer-events:none;user-select:none}
+.c::after{content:"";position:absolute;inset:0;background:var(--tint);opacity:.78;transition:opacity .7s cubic-bezier(.3,.9,.3,1);pointer-events:none}
+.c:hover::after,.c:focus-visible::after{opacity:.6}
+.c .nn{z-index:1}
+.c1{--tint:#E63B2E}
+.c2{--tint:#F47321}
+.c3{--tint:#F5C518}
+.c4{--tint:#F391B5}
+.c5{--tint:#1FA79E}
+.c6{--tint:#2D56D6}
+.p1{object-position:60% 60%}
+.p2{object-position:50% 50%}
+.p3{object-position:40% 60%}
+.p4{object-position:50% 45%}
+.p5{object-position:56% 62%}
+.p6{object-position:30% 40%}
+
+/* Smaller, playful title card on the homepage. */
+.card{height:auto;top:56px;width:500px;padding:26px 34px 28px;background:var(--card);border:2px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 #F391B5;transform:translateX(-50%) rotate(-1.6deg);animation:cardIn .9s cubic-bezier(.3,.9,.3,1) .15s both}
+@keyframes cardIn{from{opacity:0;transform:translateX(-50%) translateY(18px) rotate(-5deg) scale(.92)}to{opacity:1;transform:translateX(-50%) rotate(-1.6deg)}}
+.card .dots{position:absolute;left:16px;top:12px;display:flex;gap:6px}
+.card .dots i{display:block;width:10px;height:10px;border-radius:50%}
+.card .dots i:nth-child(1){background:#E63B2E}
+.card .dots i:nth-child(2){background:#F5C518}
+.card .dots i:nth-child(3){background:#2D56D6}
+.card .star{position:absolute;right:-18px;top:-22px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#F5C518;border:2px solid var(--ink);font:500 26px/1 "Cormorant Garamond",serif;transform:rotate(14deg)}
+.card h1{margin:6px 0 0;font:500 60px/64px "Cormorant Garamond",serif;letter-spacing:-.01em}
+.card p{margin:8px auto 0;max-width:380px;font:italic 400 20px/26px "Cormorant Garamond",serif;color:var(--sub);text-wrap:balance}
+
+/* V4 inner-page scale and spacing. */
+.nav{flex-wrap:wrap;align-items:center;gap:6px 26px;height:48px;padding:0 40px}
+.nav a{font:500 16px/22px "Cormorant Garamond",serif;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.strip{height:8px}
+.page{padding:36px 40px 80px}
+.split{grid-template-columns:190px minmax(0,1fr);gap:44px}
+.side h2{margin:0 0 12px;font:600 11px/14px "Jost",sans-serif;letter-spacing:.14em}
+.list{border-top:1px solid var(--ink)}
+.list li{border-bottom:1px solid var(--ink)}
+.list button{gap:10px;padding:11px 0;font:500 17px/22px "Cormorant Garamond",serif}
+.list button .nn{font-size:10px}
+.list button:hover,.list button[aria-current="true"]{padding-left:12px}
+.list button[aria-current="true"]::before,.list button:hover::before{width:4px}
+.stage h1,.about-copy h1{font-size:40px;line-height:44px}
+.stage .lede{margin:4px 0 20px;font-size:16px;line-height:22px}
+.ph span{font:600 10px/14px "Jost",sans-serif;padding:0 10px}
+.nn{font-size:12px;line-height:16px}
+.lightbox-control{font-size:12px;line-height:16px}
+.masonry{column-gap:12px}
+.tile{margin-bottom:12px}
+.about{grid-template-columns:minmax(0,1fr) 340px;gap:56px}
+.about-copy h1{margin:0 0 18px;font:500 40px/44px "Cormorant Garamond",serif;letter-spacing:-.01em}
+.about p{max-width:620px;font-size:22px;line-height:34px}
+.pic .hint{padding:30px;font-size:16px;line-height:22px}
+.log{max-width:640px}
+.log h1{font-size:40px;line-height:44px}
+.entry{margin-top:44px;padding-top:20px;border-top-width:1px}
+.entry h2{margin:6px 0 2px;font-size:28px;line-height:32px}
+.entry .role{margin:0 0 12px;font-size:16px;line-height:22px}
+.entry .txt{margin:0 0 16px;font-size:17px;line-height:26px}
+.bts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.empty{padding:20px 0;font-size:16px;line-height:22px}
+
+/* BYU Adlab videos and grouped print rows. */
+.slots{display:grid;gap:14px;max-width:560px}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prints .slot img,.prints .slot .ph{display:block;width:100%;aspect-ratio:5/7;object-fit:cover}
+.prints .slot .ph{display:flex}
+
+@media(max-width:800px){
+  .card{position:relative;z-index:auto;left:auto;top:auto;transform:rotate(-1.2deg);animation:none;width:auto;height:auto;margin:22px 22px 26px;padding:26px 20px 24px;box-shadow:6px 6px 0 #F391B5}
+  .card .star{right:-10px;top:-18px}
+  .card h1{font-size:44px;line-height:48px}
+  .card p{font-size:18px;line-height:24px}
+  .c:hover,.c:focus-visible{flex-grow:0}
+  .nav{height:auto;padding:8px 20px 12px;gap:4px 16px}
+  .nav a{font-size:15px;line-height:20px}
+  .page{padding:24px 20px 64px}
+  .split{grid-template-columns:minmax(0,1fr);gap:22px}
+  .side .toggle{padding:11px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:500 17px/22px "Cormorant Garamond",serif}
+  .list button{font-size:17px;line-height:22px}
+  .stage h1,.about-copy h1{font-size:32px;line-height:36px}
+  .stage .lede{font-size:15px;line-height:20px}
+  .masonry{column-count:2;column-gap:8px}
+  .tile{margin-bottom:8px}
+  .prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .about{grid-template-columns:minmax(0,1fr);gap:20px}
+  .about p{font-size:19px;line-height:30px}
+  .pic{position:sticky;top:0;z-index:5;order:-1;aspect-ratio:16/9}
+  .log h1{font-size:32px;line-height:36px}
+  .entry h2{font-size:24px;line-height:28px}
+  .entry .txt{font-size:16px;line-height:24px}
+  .bts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lightbox-frame{max-width:92vw}
+  .lightbox-prev{left:4px}
+  .lightbox-next{right:4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}

@@ -52,20 +52,31 @@
     const items = data.adlab;
     const render = project => {
       const empty = project.items.length === 0;
-      const slots = empty ? [{ type: 'video' }, { type: 'print' }] : project.items;
-      document.querySelector('#stage').innerHTML = `<div class="swap"><h1>${esc(project.title)}</h1><p class="lede">${esc(data.labels.adlabCategory)}</p><div class="slots">${slots.map((item, i) => {
-        const delay = `style="animation-delay:${200 + i * 140}ms"`;
+      const slots = empty ? [{ type: 'video' }, { type: 'print' }, { type: 'print' }, { type: 'print' }] : project.items;
+      let slotIndex = 0;
+      let printRun = [];
+      let output = '';
+      const renderSlot = item => {
+        const delay = `style="animation-delay:${200 + slotIndex++ * 120}ms"`;
         if (item.type === 'print') {
           const media = item.src
-            ? `<img class="print-image" src="${esc(item.src)}" alt="${esc(item.alt || '')}" loading="lazy" style="aspect-ratio:${esc(item.ratio || '5/7')}">`
-            : placeholder(empty ? data.labels.printEmpty : data.labels.printLabel, 2, 'print', '5/7');
-          return `<div class="slot" ${delay}>${media}</div>`;
+            ? `<img src="${esc(item.src)}" alt="${esc(item.alt || '')}" loading="lazy" style="aspect-ratio:${esc(item.ratio || '5/7')}">`
+            : placeholder(empty ? data.labels.printEmpty : data.labels.printLabel, 2, '', '5/7');
+          printRun.push(`<div class="slot" ${delay}>${media}</div>`);
+          return;
+        }
+        if (printRun.length) {
+          output += `<div class="prints">${printRun.join('')}</div>`;
+          printRun = [];
         }
         const media = item.url
           ? `<div class="video"><iframe src="${esc(embed(item.url))}" allowfullscreen title="${esc(project.title)} ${esc(data.labels.videoTitle)}"></iframe></div>`
-          : placeholder(empty ? data.labels.videoEmpty : data.labels.videoLabel, 0, 'video');
-        return `<div class="slot" ${delay}>${media}</div>`;
-      }).join('')}</div></div>`;
+          : placeholder(empty ? data.labels.videoEmpty : data.labels.videoLabel, 0, 'video', '16/9');
+        output += `<div class="slot" ${delay}>${media}</div>`;
+      };
+      slots.forEach(renderSlot);
+      if (printRun.length) output += `<div class="prints">${printRun.join('')}</div>`;
+      document.querySelector('#stage').innerHTML = `<div class="swap"><h1>${esc(project.title)}</h1><p class="lede">${esc(data.labels.adlabCategory)}</p><div class="slots">${output}</div></div>`;
     };
     page.innerHTML = `<div class="split">${makeSide(data.labels.projects, items)}<div class="stage" id="stage"></div></div>`;
     wireSide(items, render);
