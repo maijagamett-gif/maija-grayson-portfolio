@@ -1,4 +1,5 @@
-import { handleUpload } from '@vercel/blob/client';
+import { issueSignedToken } from '@vercel/blob';
+import { handleUploadPresigned } from '@vercel/blob/client';
 import { blobReady, requireStudio } from '../../lib/studio.js';
 
 const types = {
@@ -16,12 +17,27 @@ export default async function handler(req, res) {
     const expected = types[extension];
     if (!expected || body?.contentType !== expected || String(body.pathname).includes('..')) return res.status(400).json({ error: 'That file type is not supported. Use JPG, PNG, WebP, GIF, AVIF, MP4, MOV, or WebM.' });
     const isVideo = expected.startsWith('video/');
-    const jsonResponse = await handleUpload({
+    const jsonResponse = await handleUploadPresigned({
       body,
       request: req,
-      onBeforeGenerateToken: async pathname => {
+      getSignedToken: async pathname => {
         if (!pathname.startsWith('media/') || pathname.length > 300) throw new Error('Invalid upload path.');
-        return { allowedContentTypes: [expected], maximumSizeInBytes: isVideo ? 500 * 1024 * 1024 : 20 * 1024 * 1024, addRandomSuffix: true, tokenPayload: JSON.stringify({ mediaType: isVideo ? 'video' : 'image' }) };
+        const maximumSizeInBytes = isVideo ? 500 * 1024 * 1024 : 20 * 1024 * 1024;
+        return {
+          token: await issueSignedToken({
+            pathname,
+            operations: ['put'],
+            allowedContentTypes: [expected],
+            maximumSizeInBytes,
+            validUntil: Date.now() + 10 * 60 * 1000
+          }),
+          urlOptions: {
+            allowedContentTypes: [expected],
+            maximumSizeInBytes,
+            addRandomSuffix: true,
+            validUntil: Date.now() + 10 * 60 * 1000
+          }
+        };
       },
       onUploadCompleted: async () => {}
     });
