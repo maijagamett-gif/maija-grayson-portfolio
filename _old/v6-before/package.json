@@ -1,0 +1,12 @@
+{
+  "name": "maija-grayson-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:photos": "node scripts/test-photos.mjs",
+    "generate:site-metadata": "node scripts/generate-site-metadata.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

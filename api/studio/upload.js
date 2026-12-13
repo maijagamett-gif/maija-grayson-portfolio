@@ -9,8 +9,8 @@ const types = {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
-  if (!blobReady()) return res.status(503).json({ error: 'Connect a Vercel Blob store before uploading.' });
   if (!requireStudio(req, res)) return;
+  if (!blobReady()) return res.status(503).json({ error: 'Connect a Vercel Blob store before uploading.' });
   try {
     const body = req.body;
     const jsonResponse = await handleUploadPresigned({

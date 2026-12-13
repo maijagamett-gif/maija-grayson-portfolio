@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/build-check.mjs",
     "test:photos": "node scripts/test-photos.mjs",
     "generate:site-metadata": "node scripts/generate-site-metadata.mjs"
   },

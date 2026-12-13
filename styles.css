@@ -57,12 +57,18 @@ h1,h2{font-weight:500}
 .lab{margin:0 0 14px;font:600 11px/14px "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .credits span,.vcap p span{white-space:nowrap}
 .credits{margin:0 0 36px;max-width:700px;font:italic 400 17px/24px "Cormorant Garamond",serif;color:var(--sub)}
+.insight{max-width:700px;margin:10px 0 12px}
+.insight.insight-solo{margin-bottom:36px}
+.insight .nn{display:block;text-transform:uppercase}
+.insight p{margin:4px 0 0;font:500 22px/30px "Cormorant Garamond",serif;color:var(--ink)}
+.adlab-credits{margin:12px 0 36px}
 .grp{opacity:0;animation:rise .8s var(--ease) forwards}
 .vid{width:100%;max-width:640px}
 .frame{position:relative;width:100%;aspect-ratio:var(--r,16/9);background:var(--c,#D9B552);overflow:hidden}
 .frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .row{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
 .row figure{margin:0}
+.row .row-video{height:min(420px,65vh);width:auto;aspect-ratio:var(--r)}
 .row figure img,.row figure video{display:block;width:auto;height:auto;max-width:100%;max-height:420px}   /* natural ratio, never cropped */
 .row .ph{height:380px;aspect-ratio:var(--r)}
 .prints{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;max-width:640px}
@@ -72,6 +78,9 @@ h1,h2{font-weight:500}
 .vcap{margin:18px 0 0;max-width:720px}
 .vcap h1{margin:0;font:500 26px/30px "Cormorant Garamond",serif}
 .vcap p{margin:6px 0 0;font:italic 400 17px/24px "Cormorant Garamond",serif;color:var(--sub)}
+.vcap .video-description{margin-top:16px;max-width:720px;font:400 19px/28px "Cormorant Garamond",serif;color:var(--ink)}
+.vcap .video-description p{margin:0 0 12px;font:inherit;color:inherit}
+.vcap .video-description p:last-child{margin-bottom:0}
 
 /* ===== photography ===== */
 .media{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
@@ -90,7 +99,7 @@ h1,h2{font-weight:500}
 .lb .close{top:14px;right:30px}.lb .prev{left:30px;top:50%}.lb .next{right:30px;top:50%}.lb .count{bottom:20px;left:0;right:0;text-align:center}
 
 /* ===== about ===== */
-.about{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}
+.about{--pic-w:400px;--pic-shift:96px;display:grid;grid-template-columns:minmax(0,1fr) var(--pic-w);gap:56px;align-items:start;padding-right:var(--pic-shift)}
 .about p{margin:0;font:400 22px/34px "Cormorant Garamond",serif;max-width:620px}
 .about h1{margin:0 0 18px}
 .pop{font-weight:700;border-bottom:2px dotted currentColor;padding:0 2px;border-radius:3px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -101,18 +110,23 @@ h1,h2{font-weight:500}
 .pic .layer .media{width:100%;height:100%;object-fit:contain}   /* About photos are letterboxed, never cropped */
 .pic .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:italic 400 16px/22px "Cormorant Garamond",serif;color:var(--sub);transition:opacity .4s}
 .pic.has .hint{opacity:0}
+.film{margin-top:80px;opacity:0;animation:rise .9s var(--ease) .5s forwards}
+.film h2{margin:0;font:500 40px/44px "Cormorant Garamond",serif;letter-spacing:-.01em}
+.film .sub{margin:4px 0 20px;font:italic 400 17px/24px "Cormorant Garamond",serif;color:var(--sub)}
+.film .vid{width:min(50vw,640px);max-width:none}
 
 /* ===== logbook ===== */
-.log{max-width:640px}
+.log{max-width:1120px}
 .log h1{font-size:40px;line-height:44px;margin:0}
-.entry{margin-top:44px;padding-top:20px;border-top:1px solid var(--ink);opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.entry{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px;padding-top:20px;border-top:1px solid var(--ink);opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .entry.in{opacity:1;transform:none}
+.entry .etext{position:sticky;top:24px}
 .entry .date{display:block;text-transform:uppercase}
 .entry h2{margin:6px 0 2px;font:500 28px/32px "Cormorant Garamond",serif}
 .entry .role{margin:0 0 12px;font:italic 400 16px/22px "Cormorant Garamond",serif;color:var(--sub)}
-.entry .txt{margin:0 0 16px;font:400 17px/26px "Cormorant Garamond",serif}
+.entry .txt{margin:0;font:400 17px/26px "Cormorant Garamond",serif}
 .bts{column-count:3;column-gap:10px}   /* masonry: every BTS photo/video keeps its own ratio, nothing is cropped */
-.bts>*{break-inside:avoid;margin:0 0 10px;width:100%;display:block}
+.bts>*{break-inside:avoid;margin:0 0 10px;width:100%;height:auto;display:block}
 .bts .ph{display:flex}
 .empty{padding:20px 0;font:italic 400 16px/22px "Cormorant Garamond",serif;color:var(--sub)}
 
@@ -128,10 +142,11 @@ h1,h2{font-weight:500}
   .list button{font-size:17px;line-height:22px}
   .stage h1{font-size:32px;line-height:36px}.stage .lede{font-size:15px;line-height:20px}
   .masonry{column-width:auto;column-count:2;column-gap:8px}.tile{margin-bottom:8px}
-  .prints,.prints.wide{grid-template-columns:repeat(2,1fr);gap:12px}.row{gap:28px}.row .ph{height:280px}.adl{gap:40px}
-  .about{grid-template-columns:1fr;gap:20px}.about p{font-size:19px;line-height:30px}
+  .prints,.prints.wide{grid-template-columns:repeat(2,1fr);gap:12px}.row{gap:28px}.row .ph,.row .row-video{height:min(280px,50vh)}.adl{gap:40px}
+  .about{grid-template-columns:1fr;gap:20px;padding-right:0}.about p{font-size:19px;line-height:30px}
+  .film{margin-top:56px}.film h2{font-size:32px;line-height:36px}.film .vid{width:100%}
   .pic{position:sticky;top:0;z-index:5;order:-1;aspect-ratio:16/9}
-  .log h1{font-size:32px;line-height:36px}.entry h2{font-size:24px;line-height:28px}.entry .txt{font-size:16px;line-height:24px}
+  .log h1{font-size:32px;line-height:36px}.entry{grid-template-columns:1fr;gap:20px}.entry .etext{position:static}.entry h2{font-size:24px;line-height:28px}.entry .txt{font-size:16px;line-height:24px}
   .bts{column-count:2}
   .lb .frame{max-width:92vw}.lb .prev{left:4px}.lb .next{right:4px}
 }
