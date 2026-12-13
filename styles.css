@@ -70,7 +70,7 @@ h1,h2{font-weight:500}
 .prints img{display:block;width:100%;height:auto}
 .prints .ph{width:100%;aspect-ratio:var(--r,5/7)}
 .vcap{margin:18px 0 0;max-width:720px}
-.vcap h2{margin:0;font:500 26px/30px "Cormorant Garamond",serif}
+.vcap h1{margin:0;font:500 26px/30px "Cormorant Garamond",serif}
 .vcap p{margin:6px 0 0;font:italic 400 17px/24px "Cormorant Garamond",serif;color:var(--sub)}
 
 /* ===== photography ===== */

@@ -51,7 +51,7 @@
     const items=data.videos||[];
     const render=video=>{
       const ratio=video.width&&video.height?`${video.width}/${video.height}`:'16/9';
-      document.querySelector('#stage').innerHTML=`<div class="swap video-swap">${mediaFrame(video.url,video.title,ratio,'720px')}<div class="vcap"><h2>${esc(video.title)}</h2>${credits(video.credits)}</div></div>`;
+      document.querySelector('#stage').innerHTML=`<div class="swap video-swap">${mediaFrame(video.url,video.title,ratio,'720px')}<div class="vcap"><h1>${esc(video.title)}</h1>${credits(video.credits)}</div></div>`;
     };
     page.innerHTML=`<div class="split">${makeSide(data.labels.videos,items)}<div class="stage" id="stage"></div></div>`;wireSide(items,render);render(items[0]);
   }
