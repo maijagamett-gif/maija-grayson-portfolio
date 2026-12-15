@@ -193,7 +193,7 @@ h1,h2{font-weight:500}
 .shot .ph{width:100%;aspect-ratio:16/10}
 .prints .pf{width:100%;aspect-ratio:var(--R,5/7);overflow:hidden;background:var(--card)}
 .prints .pf img{display:block;width:100%;height:100%;object-fit:var(--fit,cover);object-position:center}
-.about{--pic-w:400px;--pic-shift:150px;grid-template-columns:minmax(0,1fr) var(--pic-w);grid-template-areas:"text pic" "film pic";grid-template-rows:auto 1fr;column-gap:56px;align-items:start;padding-right:var(--pic-shift)}
+.about{--pic-w:400px;--pic-shift:150px;grid-template-columns:minmax(0,1fr) var(--pic-w);grid-template-areas:"text pic" "film pic";grid-template-rows:auto 1fr;column-gap:56px;row-gap:0;align-items:start;padding-right:var(--pic-shift)}
 .about .atext{grid-area:text}.about>.film{grid-area:film;margin-top:44px}.about>.pic{grid-area:pic}
 .about>.film .vid{width:100%;max-width:min(50vw,640px)}
 .pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,760px);gap:56px;align-items:start}
