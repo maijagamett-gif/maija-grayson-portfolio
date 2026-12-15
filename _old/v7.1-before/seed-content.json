@@ -1,0 +1,489 @@
+{
+  "colors": {
+    "copper": "#CE5A43",
+    "apricot": "#F09367",
+    "yellow": "#D9B552",
+    "blush": "#F0A599",
+    "moss": "#889063",
+    "burgundy": "#6A1F3A",
+    "blood": "#AB482D",
+    "olive": "#8A8635"
+  },
+  "sections": [
+    {
+      "id": "adlab",
+      "title": "BYU Adlab",
+      "route": "/adlab",
+      "color": "#CE5A43"
+    },
+    {
+      "id": "videography",
+      "title": "Videography",
+      "route": "/videography",
+      "color": "#F09367"
+    },
+    {
+      "id": "photography",
+      "title": "Photography",
+      "route": "/photography",
+      "color": "#D9B552"
+    },
+    {
+      "id": "passion-project",
+      "title": "Passion Project",
+      "route": "/passion-project",
+      "color": "#F0A599"
+    },
+    {
+      "id": "about",
+      "title": "About Me",
+      "route": "/about",
+      "color": "#889063"
+    },
+    {
+      "id": "logbook",
+      "title": "Log Book",
+      "route": "/logbook",
+      "color": "#6A1F3A"
+    }
+  ],
+  "labels": {
+    "projects": "Projects",
+    "videos": "Videos",
+    "photographyProjects": "Projects",
+    "videoLabel": "Video",
+    "printLabel": "Print ad",
+    "videoCategory": "Videography",
+    "adlabCategory": "BYU Adlab project",
+    "photoLede": "photos. Tap any photo to view it large.",
+    "photoOpen": "Open photo",
+    "aboutHint": "Tap a bold word or phrase to see its photo.",
+    "passionEmpty": "Placeholder page. Work coming soon.",
+    "logEmpty": "First entry coming soon.",
+    "btsVideo": "BTS video",
+    "btsPhoto": "BTS photo",
+    "btsAlt": "Behind the scenes",
+    "photoLabel": "Photo",
+    "videoTitle": "video"
+  },
+  "adlab": [
+    {
+      "id": "chomps",
+      "title": "Chomps",
+      "credits": [],
+      "groups": [
+        {
+          "kind": "prints",
+          "label": "Print Ads",
+          "wide": true,
+          "items": [
+            {
+              "src": "/media/adlab/chomps/print-1.png",
+              "ratio": "1161/1536",
+              "width": 1161,
+              "height": 1536,
+              "alt": "Chomps print ad 1"
+            },
+            {
+              "src": "/media/adlab/chomps/print-2.png",
+              "ratio": "1159/1542",
+              "width": 1159,
+              "height": 1542,
+              "alt": "Chomps print ad 2"
+            },
+            {
+              "src": "/media/adlab/chomps/print-3.png",
+              "ratio": "1161/1533",
+              "width": 1161,
+              "height": 1533,
+              "alt": "Chomps print ad 3"
+            }
+          ]
+        }
+      ],
+      "insight": "Chomps is the snack that survives."
+    },
+    {
+      "id": "duraflame",
+      "title": "Duraflame",
+      "credits": [
+        "Bela Lewis: Art Director",
+        "Connor Washburn: Copywriter",
+        "Maija Grayson: Content Creator"
+      ],
+      "groups": [
+        {
+          "kind": "video",
+          "label": "Video",
+          "url": "https://vimeo.com/1254061933"
+        },
+        {
+          "kind": "row",
+          "parts": [
+            {
+              "kind": "social",
+              "label": "Social",
+              "type": "video",
+              "src": "https://vimeo.com/1254884115",
+              "ratio": "9/16"
+            },
+            {
+              "kind": "ambient",
+              "label": "Ambient",
+              "type": "image",
+              "src": "/media/adlab/duraflame/ambient.png",
+              "ratio": "4/5",
+              "width": 1536,
+              "height": 1024,
+              "alt": "Duraflame Ambient campaign display"
+            },
+            {
+              "kind": "ambient",
+              "label": "Ambient (flower)",
+              "type": "image",
+              "src": "/media/adlab/duraflame/flower.png",
+              "ratio": "1/1",
+              "width": 1024,
+              "height": 1536,
+              "alt": "Duraflame flower with campaign message"
+            }
+          ]
+        },
+        {
+          "kind": "single",
+          "label": "Transit",
+          "src": "/media/adlab/duraflame/transit.jpeg",
+          "ratio": "4/3",
+          "width": 1536,
+          "height": 1024,
+          "alt": "Duraflame transit billboard"
+        },
+        {
+          "kind": "prints",
+          "label": "Print Ads",
+          "items": [
+            {
+              "src": "",
+              "ratio": "5/7"
+            },
+            {
+              "src": "",
+              "ratio": "5/7"
+            }
+          ]
+        },
+        {
+          "kind": "digital",
+          "label": "Digital",
+          "url": "https://resilient-instance-437961.framer.app/",
+          "src": "/media/adlab/duraflame/digital.png",
+          "ratio": "16/10",
+          "width": 484,
+          "height": 600,
+          "alt": "Duraflame Digital project screenshot"
+        }
+      ],
+      "insight": "Duraflame is a simple start."
+    },
+    {
+      "id": "container-store",
+      "title": "The Container Store",
+      "credits": [
+        "Evan Record: Art Director",
+        "Matt Merritt: Copywriter",
+        "Max Magleby: Content Creator",
+        "Maija Grayson: Content Creator"
+      ],
+      "groups": [
+        {
+          "kind": "video",
+          "label": "Video",
+          "url": "https://youtu.be/q-0B31d7k48"
+        },
+        {
+          "kind": "prints",
+          "label": "Print Ads",
+          "items": [
+            {
+              "src": "/media/adlab/container-store/print-1.png",
+              "ratio": "1066/1518",
+              "width": 1066,
+              "height": 1518,
+              "alt": "The Container Store print ad 1"
+            },
+            {
+              "src": "/media/adlab/container-store/print-2.png",
+              "ratio": "1074/1522",
+              "width": 1074,
+              "height": 1522,
+              "alt": "The Container Store print ad 2"
+            },
+            {
+              "src": "/media/adlab/container-store/print-3.png",
+              "ratio": "1060/1505",
+              "width": 1060,
+              "height": 1505,
+              "alt": "The Container Store print ad 3"
+            }
+          ]
+        }
+      ],
+      "insight": "It's harder to be messy with the Container Store."
+    },
+    {
+      "id": "lifebio-dementia",
+      "title": "LifeBio Dementia",
+      "insight": "Losing memories means losing identity and relationships.",
+      "credits": [
+        "Emme Sheets: Copywriter",
+        "Chloe Thornock: Art Director",
+        "Maija Grayson: Content Creator"
+      ],
+      "groups": [
+        {
+          "kind": "video",
+          "label": "Video",
+          "url": "https://vimeo.com/1255372669"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "softball-camp",
+      "title": "Softball Camp Promo",
+      "credits": [],
+      "url": "https://vimeo.com/1236006763",
+      "description": ""
+    },
+    {
+      "id": "van-life",
+      "title": "Van Life Mini Doc",
+      "credits": [],
+      "url": "https://vimeo.com/1236005021",
+      "description": ""
+    }
+  ],
+  "photoSessions": [
+    {
+      "id": "diya-music",
+      "title": "Diya Music",
+      "photos": []
+    },
+    {
+      "id": "aspen-salon",
+      "title": "Aspen Salon",
+      "photos": []
+    }
+  ],
+  "aboutText": "Hi, I’m [[Maija Grayson|name]]. My passion for videography and photography led me to join the [[creative advertising program|program]] at BYU. I gained a passion for creative work from my [[Finnish mother|mother]], who creates art inspired by Scandinavian work. Aside from photography and videography, I like to [[crochet|crochet]], knit, and go on [[outdoor adventures|outdoors]] with my [[husband|husband]], who is from Sweden. And when I have the time, I [[travel|travel]] everywhere. [[Scandinavian countries|scandi]] are always my top choice because of my Finnish heritage, but [[Greece|greece]] is also a top favorite, especially since I speak the Greek language.",
+  "aboutPhrases": {
+    "name": {
+      "bg": "#CE5A43",
+      "fg": "#1A1A1A",
+      "src": "/media/about/maija-grayson.jpeg",
+      "alt": "Maija Grayson"
+    },
+    "program": {
+      "bg": "#F09367",
+      "fg": "#1A1A1A",
+      "src": "/media/about/creative-advertising-program.jpg",
+      "alt": "Creative advertising program"
+    },
+    "mother": {
+      "bg": "#D9B552",
+      "fg": "#1A1A1A",
+      "src": "/media/about/finnish-mother.jpg",
+      "alt": "Maija and her Finnish mother"
+    },
+    "crochet": {
+      "bg": "#F0A599",
+      "fg": "#1A1A1A",
+      "src": "/media/about/crochet.jpg",
+      "alt": "Crochet"
+    },
+    "outdoors": {
+      "bg": "#889063",
+      "fg": "#1A1A1A",
+      "src": "/media/about/outdoor-adventures.jpeg",
+      "alt": "Outdoor adventures"
+    },
+    "husband": {
+      "bg": "#6A1F3A",
+      "fg": "#FFF9EC",
+      "src": "/media/about/husband.jpg",
+      "alt": "Maija and her husband"
+    },
+    "travel": {
+      "bg": "#AB482D",
+      "fg": "#FFF9EC",
+      "src": "/media/about/travel.jpg",
+      "alt": "Travel"
+    },
+    "scandi": {
+      "bg": "#8A8635",
+      "fg": "#1A1A1A",
+      "src": "/media/about/scandinavian-countries.jpg",
+      "alt": "Scandinavian countries"
+    },
+    "greece": {
+      "bg": "#F09367",
+      "fg": "#1A1A1A",
+      "src": "/media/about/greece.jpg",
+      "alt": "Greece"
+    }
+  },
+  "entries": [],
+  "ABOUT_FILM": {
+    "title": "For the Hopeless Romantic",
+    "subtitle": "Directed and Edited by Maija Grayson",
+    "url": "https://youtu.be/0eim13qH44w"
+  },
+  "PASSION_TEXT": [
+    "This semester I learned how to crochet! It has been a great way for me to be creative outside of school and making ads. It was a steep learning curve, but once I got the hang of it, I was able to crochet without even thinking too much. I started to crochet in class and I realized that it was also helping me stay focused as well. It gave me something to fidget with so that my brain could really focus on what the professors were saying. I also made so many projects for friends and family, and it became something I could gift without having to spend nearly any money.",
+    "I have learned that doing things that are creative are essential in life, even if they aren’t necessarily what helps us make projects or builds our portfolios. I have really learned to appreciate my time crocheting and I hope to keep up the skill for the rest of my life!"
+  ],
+  "PASSION_PERSON": {
+    "src": "",
+    "width": 0,
+    "height": 0
+  },
+  "PASSION_SLOTS": [
+    [
+      12,
+      14,
+      -8
+    ],
+    [
+      88,
+      12,
+      7
+    ],
+    [
+      24,
+      28,
+      6
+    ],
+    [
+      76,
+      30,
+      -9
+    ],
+    [
+      11,
+      44,
+      -5
+    ],
+    [
+      89,
+      46,
+      10
+    ],
+    [
+      25,
+      60,
+      8
+    ],
+    [
+      75,
+      62,
+      -6
+    ],
+    [
+      12,
+      76,
+      -10
+    ],
+    [
+      88,
+      78,
+      5
+    ],
+    [
+      26,
+      91,
+      -7
+    ],
+    [
+      74,
+      92,
+      7
+    ],
+    [
+      50,
+      5,
+      -4
+    ],
+    [
+      22,
+      5,
+      9
+    ],
+    [
+      78,
+      5,
+      -9
+    ],
+    [
+      8,
+      60,
+      12
+    ]
+  ],
+  "PASSION_ITEMS": [
+    {
+      "name": "bag",
+      "src": "/media/passion-project/items/bag.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "ball of yarn",
+      "src": "/media/passion-project/items/ball-of-yarn.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "brown hat",
+      "src": "/media/passion-project/items/brown-hat.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "crochet hook",
+      "src": "/media/passion-project/items/crochet-hook.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "people on passion project page",
+      "src": "/media/passion-project/items/people-on-passion-project-page.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "purple hat",
+      "src": "/media/passion-project/items/purple-hat.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "red hat",
+      "src": "/media/passion-project/items/red-hat.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "scarf",
+      "src": "/media/passion-project/items/scarf.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "socks",
+      "src": "/media/passion-project/items/socks.png",
+      "width": 428,
+      "height": 600
+    }
+  ]
+}

@@ -204,7 +204,7 @@ h1,h2{font-weight:500}
 .pp.touched .styleme{animation:none}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .pp .dress{--item-long:150px;position:relative;width:100%;height:clamp(520px,calc(100vh - 300px),700px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.pp .person{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:auto;max-width:70%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.pp .dress .person{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:90%;width:auto;max-width:86%;object-fit:contain;object-position:center bottom;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pp .person-placeholder{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:min(70%,70vh);aspect-ratio:4/5;display:grid;place-items:center;padding:20px;text-align:center;background:var(--card);font:italic 400 18px/24px "Cormorant Garamond",serif;color:var(--sub)}
 .pp .it{position:absolute;margin:0;padding:0;cursor:grab;touch-action:none;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform .35s var(--ease),filter .35s var(--ease);filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));-webkit-user-drag:none}
 .pp .it img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}

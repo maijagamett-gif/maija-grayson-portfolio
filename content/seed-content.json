@@ -163,12 +163,16 @@
           "label": "Print Ads",
           "items": [
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/duraflame/print-1.png",
+              "width": 1224,
+              "height": 1584,
+              "alt": "Duraflame print ad 1"
             },
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/duraflame/print-2.png",
+              "width": 1224,
+              "height": 1584,
+              "alt": "Duraflame print ad 2"
             }
           ]
         },
@@ -344,9 +348,10 @@
     "I have learned that doing things that are creative are essential in life, even if they aren’t necessarily what helps us make projects or builds our portfolios. I have really learned to appreciate my time crocheting and I hope to keep up the skill for the rest of my life!"
   ],
   "PASSION_PERSON": {
-    "src": "",
-    "width": 0,
-    "height": 0
+    "src": "/media/passion-project/people.png",
+    "width": 1500,
+    "height": 2100,
+    "alt": "Two people sitting in a chair. Drag the items onto them."
   },
   "PASSION_SLOTS": [
     [
@@ -452,12 +457,6 @@
     {
       "name": "crochet hook",
       "src": "/media/passion-project/items/crochet-hook.png",
-      "width": 428,
-      "height": 600
-    },
-    {
-      "name": "people on passion project page",
-      "src": "/media/passion-project/items/people-on-passion-project-page.png",
       "width": 428,
       "height": 600
     },
