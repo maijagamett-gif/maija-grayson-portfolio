@@ -1,5 +1,5 @@
 import { blobReady, readContent, requireStudio, writeContent } from '../../lib/studio.js';
-import { applyV6Updates } from '../../lib/content-migrations.js';
+import { applyV6Updates, applyV7Updates } from '../../lib/content-migrations.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -7,7 +7,10 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     try {
       const content = await readContent();
-      if (applyV6Updates(content) && blobReady()) await writeContent(content);
+      const v6Changed = applyV6Updates(content);
+      const v7Changed = applyV7Updates(content);
+      const changed = v6Changed || v7Changed;
+      if (changed && blobReady()) await writeContent(content);
       return res.status(200).json(content);
     }
     catch { return res.status(503).json({ error: 'Content storage is unavailable. Check the Vercel Blob connection.' }); }

@@ -12,7 +12,23 @@ const required = [
   'public/media/adlab/duraflame/artboard-12.png',
   'public/media/adlab/duraflame/artboard-13.png',
   'public/media/adlab/duraflame/ambient.png',
-  'public/media/adlab/duraflame/flower.png'
+  'public/media/adlab/duraflame/flower.png',
+  'public/media/adlab/duraflame/transit.jpeg',
+  'public/media/adlab/duraflame/digital.png',
+  'public/media/adlab/chomps/print-1.png',
+  'public/media/adlab/chomps/print-2.png',
+  'public/media/adlab/chomps/print-3.png',
+  'public/media/adlab/container-store/print-1.png',
+  'public/media/adlab/container-store/print-2.png',
+  'public/media/adlab/container-store/print-3.png',
+  'public/media/passion-project/items/bag.png',
+  'public/media/passion-project/items/ball-of-yarn.png',
+  'public/media/passion-project/items/brown-hat.png',
+  'public/media/passion-project/items/crochet-hook.png',
+  'public/media/passion-project/items/purple-hat.png',
+  'public/media/passion-project/items/red-hat.png',
+  'public/media/passion-project/items/scarf.png',
+  'public/media/passion-project/items/socks.png'
 ];
 for (const file of required) await readFile(join(root, file));
 JSON.parse(await readFile(join(root, 'content/seed-content.json'), 'utf8'));

@@ -31,6 +31,17 @@
     side.querySelectorAll('.list button').forEach(button=>button.addEventListener('click',()=>{side.querySelectorAll('.list button').forEach(row=>row.removeAttribute('aria-current'));button.setAttribute('aria-current','true');const item=items.find(x=>x.id===button.dataset.id);toggle.querySelector('span').textContent=item.title;side.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.querySelector('.toggle-mark').textContent='+';render(item)}));
   }
   const mediaFrame = (url,title,ratio='16/9',max='640px') => { const [w,h]=String(ratio).split('/').map(Number), frameWidth=`width:min(100%,${max});max-width:${max}`; if(!url)return `<div style="${frameWidth}">${ph('Video',0,ratio,'media-frame')}</div>`; const player=embed(url); return player?`<div class="frame media-frame" style="--r:${ratio};${frameWidth}"><iframe src="${esc(player)}" title="${esc(title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:`<video class="media" src="${esc(url)}" controls playsinline preload="metadata" width="${esc(w)}" height="${esc(h)}" style="${frameWidth};height:auto"></video>`; };
+  function printsMarkup(project, group, n) {
+    const items=group.items||[], ratios=items.map(item=>Number(item.width)>0&&Number(item.height)>0?item.width/item.height:Number(String(item.ratio||'5/7').split('/')[0])/Number(String(item.ratio||'5/7').split('/')[1])).sort((a,b)=>a-b);
+    const middle=Math.floor(ratios.length/2), R=ratios.length?(ratios.length%2?ratios[middle]:(ratios[middle-1]+ratios[middle])/2):5/7;
+    const content=items.map((item,i)=>{
+      if(!item.src)return ph('Print ad',n+i,item.ratio||'5/7');
+      const ratio=Number(item.width)>0&&Number(item.height)>0?item.width/item.height:R;
+      const fit=Math.abs(ratio/R-1)<=.08?'cover':'contain';
+      return `<div class="pf" style="--R:${R};--fit:${fit}"><img src="${esc(item.src)}" width="${esc(item.width)}" height="${esc(item.height)}" alt="${esc(item.alt||`${project.title} print ad ${i+1}`)}" loading="lazy" decoding="async"></div>`;
+    }).join('');
+    return `<div class="prints${group.wide?' wide':''}" style="--R:${R}">${content}</div>`;
+  }
   function drawAdlab() {
     const items=data.adlab;
     const render=project=>{
@@ -38,9 +49,10 @@
       const groups=project.groups.map(group=>{
         const delay=`animation-delay:${200+n++*140}ms`;
         if(group.kind==='video') return `<section class="grp" style="${delay}"><div class="lab">${esc(group.label||'Video')}</div>${mediaFrame(group.url,project.title)}</section>`;
-        if(group.kind==='row') return `<section class="grp" style="${delay}"><div class="row">${group.parts.map(part=>{const player=part.type==='video'?embed(part.src):'';return `<figure><figcaption class="lab">${esc(part.label)}</figcaption>${part.src?(part.type==='video'?(player?`<div class="frame row-video" style="--r:${esc(part.ratio||'16/9')}"><iframe src="${esc(player)}" title="${esc(`${project.title} ${part.label}`)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:`<video class="media" src="${esc(part.src)}" controls playsinline preload="metadata"${part.width&&part.height?` width="${esc(part.width)}" height="${esc(part.height)}"`:''} style="max-height:420px;width:auto;max-width:100%;height:auto"></video>`):mediaImage(part,{fallbackAlt:part.label})):ph(part.label,n++,part.ratio||'4/5')}</figure>`}).join('')}</div></section>`;
-        const prints=(group.items||[]).map((item,i)=>item.src?mediaImage(item,{fallbackAlt:`${project.title} print ad ${i+1}`}):ph('Print ad',n++,item.ratio||'5/7')).join('');
-        return `<section class="grp" style="${delay}"><div class="lab">${esc(group.label||'Print Ads')}</div><div class="prints${group.wide?' wide':''}">${prints}</div></section>`;
+        if(group.kind==='row') return `<section class="grp" style="${delay}"><div class="row dura">${group.parts.map(part=>{const player=part.type==='video'?embed(part.src):'';return `<figure class="${esc(part.kind||'')}"><figcaption class="lab">${esc(part.label)}</figcaption>${part.src?(part.type==='video'?(player?`<div class="frame row-video" style="--r:${esc(part.ratio||'16/9')}"><iframe src="${esc(player)}" title="${esc(`${project.title} ${part.label}`)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:`<video class="media" src="${esc(part.src)}" controls playsinline preload="metadata"${part.width&&part.height?` width="${esc(part.width)}" height="${esc(part.height)}"`:''} style="max-height:340px;width:auto;max-width:100%;height:auto"></video>`):mediaImage(part,{fallbackAlt:part.label})):ph(part.label,n++,part.ratio||'4/5')}</figure>`}).join('')}</div></section>`;
+        if(group.kind==='single') return `<section class="grp" style="${delay}"><div class="lab">${esc(group.label||'Transit')}</div><div class="single">${group.src?mediaImage(group,{fallbackAlt:`${project.title} ${group.label||'image'}`}):ph('Transit placeholder',n++,group.ratio||'4/3')}</div></section>`;
+        if(group.kind==='digital') { const host=String(group.url||'').replace(/^https?:\/\//,'').replace(/\/$/,''); return `<section class="grp" style="${delay}"><div class="lab">${esc(group.label||'Digital')}</div><a class="dlink" href="${esc(group.url)}" target="_blank" rel="noopener noreferrer">${esc(host)} ↗</a><a class="shot" href="${esc(group.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the Digital project">${group.src?mediaImage(group,{fallbackAlt:`${project.title} digital screenshot`}):ph('Digital screenshot placeholder',n++,'16/10')}</a></section>`; }
+        return `<section class="grp" style="${delay}"><div class="lab">${esc(group.label||'Print Ads')}</div>${printsMarkup(project,group,n)}</section>`;
       }).join('');
       const insight=project.insight?`<div class="insight"><span class="nn">Insight</span><p>${esc(project.insight)}</p></div>`:'';
       const cr=project.credits?.length?`<p class="credits adlab-credits">${project.credits.map(x=>`<span>${esc(x)}</span>`).join(', ')}</p>`:'';
@@ -71,12 +83,39 @@
     };
     page.innerHTML=`<div class="split">${makeSide(data.labels.photographyProjects,items)}<div class="stage" id="stage"></div></div>`;wireSide(items,render);render(items[0]);
   }
-  function drawPassionProject(){page.innerHTML=`<div class="stage"><h1>Passion Project</h1><p class="lede">${esc(data.labels.passionEmpty)}</p></div>`;}
+  const PASSION_SLOTS=data.PASSION_SLOTS||[[12,14,-8],[88,12,7],[24,28,6],[76,30,-9],[11,44,-5],[89,46,10],[25,60,8],[75,62,-6],[12,76,-10],[88,78,5],[26,91,-7],[74,92,7],[50,5,-4],[22,5,9],[78,5,-9],[8,60,12]];
+  function initDress(){
+    const box=document.querySelector('#dress'),pp=document.querySelector('#pp');if(!box)return;
+    const els=[...box.querySelectorAll('.it')],state=[];let z=10;
+    const long=()=>parseFloat(getComputedStyle(box).getPropertyValue('--item-long'))||150;
+    const size=(el,i)=>{const img=el.querySelector('img'),w=Number(img.naturalWidth||img.width),h=Number(img.naturalHeight||img.height),L=long();if(w&&h){el.style.width=`${w>=h?L:L*w/h}px`;el.style.height=`${w>=h?L*h/w:L}px`}place(i)};
+    function place(i,scale=1){
+      const el=els[i],r=box.getBoundingClientRect(),s=state[i],w=el.offsetWidth||long(),h=el.offsetHeight||long(),angle=(s.rot||0)*Math.PI/180;
+      const hw=(Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*h)*scale/2,hh=(Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h)*scale/2;
+      const x=Math.min(Math.max(s.fx*r.width,hw),Math.max(hw,r.width-hw)),y=Math.min(Math.max(s.fy*r.height,hh),Math.max(hh,r.height-hh));
+      el.style.left=`${x}px`;el.style.top=`${y}px`;s.fx=x/r.width;s.fy=y/r.height;
+    }
+    els.forEach((el,i)=>{const slot=PASSION_SLOTS[i%PASSION_SLOTS.length];state.push({fx:(slot[0]+(i>=PASSION_SLOTS.length?3:0))/100,fy:slot[1]/100,rot:slot[2]});el.style.setProperty('--rot',`${slot[2]}deg`);el.style.zIndex=z++;const img=el.querySelector('img');if(img.complete&&img.naturalWidth)size(el,i);else img.addEventListener('load',()=>size(el,i),{once:true})});
+    addEventListener('resize',()=>els.forEach((el,i)=>size(el,i)));
+    els.forEach((el,i)=>{
+      el.addEventListener('pointerdown',event=>{if(event.button!==undefined&&event.button!==0)return;event.preventDefault();el.setPointerCapture(event.pointerId);pp.classList.add('touched');el.classList.add('drag');el.style.zIndex=++z;state[i].rot=0;el.style.setProperty('--rot','0deg');
+        const move=pointer=>{const r=box.getBoundingClientRect();state[i].fx=(pointer.clientX-r.left)/r.width;state[i].fy=(pointer.clientY-r.top)/r.height;place(i,1.12)};
+        const finish=()=>{el.classList.remove('drag');place(i);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',finish);el.removeEventListener('pointercancel',finish)};
+        el.addEventListener('pointermove',move);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+      });
+      el.addEventListener('keydown',event=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];if(!d)return;event.preventDefault();pp.classList.add('touched');const r=box.getBoundingClientRect(),step=event.shiftKey?48:12;state[i].fx+=d[0]*step/r.width;state[i].fy+=d[1]*step/r.height;el.style.zIndex=++z;place(i)});
+    });
+  }
+  function drawPassionProject(){
+    const paragraphs=data.PASSION_TEXT||[],person=data.PASSION_PERSON||{},items=[...(data.PASSION_ITEMS||[])].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));
+    page.innerHTML=`<div class="pp" id="pp"><div class="ptext"><h1>Passion Project</h1>${paragraphs.map(text=>`<p>${esc(text)}</p>`).join('')}</div><div class="pright"><p class="styleme" aria-hidden="true">Style me!</p><div class="dress" id="dress">${person.src?mediaImage(person,{fallbackAlt:'Cut-out of Maija standing. Drag the items onto her.'}).replace('class="media"','class="person" draggable="false"'):'<div class="person-placeholder" role="img" aria-label="Standing cut-out of Maija has not been provided yet.">Standing cut-out placeholder</div>'}${items.map(item=>`<div class="it" role="button" tabindex="0" aria-label="${esc(item.name)}. Drag to move, or use the arrow keys."><img src="${esc(item.src)}" width="${esc(item.width)}" height="${esc(item.height)}" alt="" draggable="false"></div>`).join('')}</div></div></div>`;
+    initDress();
+  }
   function drawAbout(){
     const text=esc(data.aboutText).replace(/\[\[(.+?)\|(\w+)\]\]/g,(_,phrase,key)=>`<span class="pop" role="button" tabindex="0" data-key="${esc(key)}" aria-pressed="false">${phrase}</span>`), keys=Object.keys(data.aboutPhrases);
     const film=data.ABOUT_FILM||{title:'For the Hopeless Romantic',subtitle:'Directed and Edited by Maija Grayson',url:''};
     const player=embed(film.url);
-    page.innerHTML=`<div class="about"><div class="about-copy"><h1>About Me</h1><p>${text}</p></div><div class="pic" id="about-photo"><div class="hint">${esc(data.labels.aboutHint)}</div>${keys.map(key=>{const photo=data.aboutPhrases[key];return `<div class="layer" data-key="${esc(key)}">${mediaImage(photo)}</div>`}).join('')}</div></div><section class="film" aria-labelledby="about-film-title"><h2 id="about-film-title">${esc(film.title)}</h2><p class="sub">${esc(film.subtitle)}</p><div class="vid">${player?`<div class="frame" style="--r:16/9"><iframe src="${esc(player)}" title="${esc(film.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:`<div class="ph" style="aspect-ratio:16/9"><span>Video</span></div>`}</div></section>`;
+    page.innerHTML=`<div class="about"><div class="atext"><h1>About Me</h1><p>${text}</p></div><section class="film" aria-labelledby="about-film-title"><h2 id="about-film-title">${esc(film.title)}</h2><p class="sub">${esc(film.subtitle)}</p><div class="vid">${player?`<div class="frame" style="--r:16/9"><iframe src="${esc(player)}" title="${esc(film.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`:`<div class="ph" style="aspect-ratio:16/9"><span>Video</span></div>`}</div></section><div class="pic" id="about-photo"><div class="hint">${esc(data.labels.aboutHint)}</div>${keys.map(key=>{const photo=data.aboutPhrases[key];return `<div class="layer" data-key="${esc(key)}">${mediaImage(photo)}</div>`}).join('')}</div></div>`;
     let selected=null;const activate=button=>{const key=button.dataset.key;page.querySelectorAll('.pop').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');x.style.removeProperty('--pc');x.style.removeProperty('--pt')});page.querySelectorAll('.layer').forEach(x=>x.classList.remove('on'));if(selected===key){selected=null;document.querySelector('#about-photo').classList.remove('has');return}selected=key;const phrase=data.aboutPhrases[key];button.classList.add('on');button.setAttribute('aria-pressed','true');button.style.setProperty('--pc',phrase.bg);button.style.setProperty('--pt',phrase.fg);document.querySelector(`.layer[data-key="${CSS.escape(key)}"]`).classList.add('on');document.querySelector('#about-photo').classList.add('has')};
     page.querySelectorAll('.pop').forEach(button=>{button.addEventListener('click',()=>activate(button));button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(button)}})});
   }

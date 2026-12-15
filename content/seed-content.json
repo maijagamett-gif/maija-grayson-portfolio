@@ -78,16 +78,25 @@
           "wide": true,
           "items": [
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/chomps/print-1.png",
+              "ratio": "1161/1536",
+              "width": 1161,
+              "height": 1536,
+              "alt": "Chomps print ad 1"
             },
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/chomps/print-2.png",
+              "ratio": "1159/1542",
+              "width": 1159,
+              "height": 1542,
+              "alt": "Chomps print ad 2"
             },
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/chomps/print-3.png",
+              "ratio": "1161/1533",
+              "width": 1161,
+              "height": 1533,
+              "alt": "Chomps print ad 3"
             }
           ]
         }
@@ -115,7 +124,7 @@
               "kind": "social",
               "label": "Social",
               "type": "video",
-              "src": "https://vimeo.com/1254884115?share=copy&fl=sv&fe=ci",
+              "src": "https://vimeo.com/1254884115",
               "ratio": "9/16"
             },
             {
@@ -141,28 +150,37 @@
           ]
         },
         {
+          "kind": "single",
+          "label": "Transit",
+          "src": "/media/adlab/duraflame/transit.jpeg",
+          "ratio": "4/3",
+          "width": 1536,
+          "height": 1024,
+          "alt": "Duraflame transit billboard"
+        },
+        {
           "kind": "prints",
           "label": "Print Ads",
           "items": [
             {
-              "src": "/media/adlab/duraflame/artboard-12.png",
-              "ratio": "5/7",
-              "width": 1224,
-              "height": 1584,
-              "alt": "Duraflame print ad: twig and bark gathering"
-            },
-            {
-              "src": "/media/adlab/duraflame/artboard-13.png",
-              "ratio": "5/7",
-              "width": 1224,
-              "height": 1584,
-              "alt": "Duraflame print ad: flinting and steel"
+              "src": "",
+              "ratio": "5/7"
             },
             {
               "src": "",
               "ratio": "5/7"
             }
           ]
+        },
+        {
+          "kind": "digital",
+          "label": "Digital",
+          "url": "https://resilient-instance-437961.framer.app/",
+          "src": "/media/adlab/duraflame/digital.png",
+          "ratio": "16/10",
+          "width": 484,
+          "height": 600,
+          "alt": "Duraflame Digital project screenshot"
         }
       ],
       "insight": "Duraflame is a simple start."
@@ -187,16 +205,25 @@
           "label": "Print Ads",
           "items": [
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/container-store/print-1.png",
+              "ratio": "1066/1518",
+              "width": 1066,
+              "height": 1518,
+              "alt": "The Container Store print ad 1"
             },
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/container-store/print-2.png",
+              "ratio": "1074/1522",
+              "width": 1074,
+              "height": 1522,
+              "alt": "The Container Store print ad 2"
             },
             {
-              "src": "",
-              "ratio": "5/7"
+              "src": "/media/adlab/container-store/print-3.png",
+              "ratio": "1060/1505",
+              "width": 1060,
+              "height": 1505,
+              "alt": "The Container Store print ad 3"
             }
           ]
         }
@@ -216,7 +243,7 @@
         {
           "kind": "video",
           "label": "Video",
-          "url": ""
+          "url": "https://vimeo.com/1255372669"
         }
       ]
     }
@@ -311,5 +338,152 @@
     "title": "For the Hopeless Romantic",
     "subtitle": "Directed and Edited by Maija Grayson",
     "url": "https://youtu.be/0eim13qH44w"
-  }
+  },
+  "PASSION_TEXT": [
+    "This semester I learned how to crochet! It has been a great way for me to be creative outside of school and making ads. It was a steep learning curve, but once I got the hang of it, I was able to crochet without even thinking too much. I started to crochet in class and I realized that it was also helping me stay focused as well. It gave me something to fidget with so that my brain could really focus on what the professors were saying. I also made so many projects for friends and family, and it became something I could gift without having to spend nearly any money.",
+    "I have learned that doing things that are creative are essential in life, even if they aren’t necessarily what helps us make projects or builds our portfolios. I have really learned to appreciate my time crocheting and I hope to keep up the skill for the rest of my life!"
+  ],
+  "PASSION_PERSON": {
+    "src": "",
+    "width": 0,
+    "height": 0
+  },
+  "PASSION_SLOTS": [
+    [
+      12,
+      14,
+      -8
+    ],
+    [
+      88,
+      12,
+      7
+    ],
+    [
+      24,
+      28,
+      6
+    ],
+    [
+      76,
+      30,
+      -9
+    ],
+    [
+      11,
+      44,
+      -5
+    ],
+    [
+      89,
+      46,
+      10
+    ],
+    [
+      25,
+      60,
+      8
+    ],
+    [
+      75,
+      62,
+      -6
+    ],
+    [
+      12,
+      76,
+      -10
+    ],
+    [
+      88,
+      78,
+      5
+    ],
+    [
+      26,
+      91,
+      -7
+    ],
+    [
+      74,
+      92,
+      7
+    ],
+    [
+      50,
+      5,
+      -4
+    ],
+    [
+      22,
+      5,
+      9
+    ],
+    [
+      78,
+      5,
+      -9
+    ],
+    [
+      8,
+      60,
+      12
+    ]
+  ],
+  "PASSION_ITEMS": [
+    {
+      "name": "bag",
+      "src": "/media/passion-project/items/bag.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "ball of yarn",
+      "src": "/media/passion-project/items/ball-of-yarn.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "brown hat",
+      "src": "/media/passion-project/items/brown-hat.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "crochet hook",
+      "src": "/media/passion-project/items/crochet-hook.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "people on passion project page",
+      "src": "/media/passion-project/items/people-on-passion-project-page.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "purple hat",
+      "src": "/media/passion-project/items/purple-hat.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "red hat",
+      "src": "/media/passion-project/items/red-hat.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "scarf",
+      "src": "/media/passion-project/items/scarf.png",
+      "width": 428,
+      "height": 600
+    },
+    {
+      "name": "socks",
+      "src": "/media/passion-project/items/socks.png",
+      "width": 428,
+      "height": 600
+    }
+  ]
 }
