@@ -196,15 +196,15 @@ h1,h2{font-weight:500}
 .about{--pic-w:400px;--pic-shift:150px;grid-template-columns:minmax(0,1fr) var(--pic-w);grid-template-areas:"text pic" "film pic";grid-template-rows:auto 1fr;column-gap:56px;row-gap:0;align-items:start;padding-right:var(--pic-shift)}
 .about .atext{grid-area:text}.about>.film{grid-area:film;margin-top:44px}.about>.pic{grid-area:pic}
 .about>.film .vid{width:100%;max-width:min(50vw,640px)}
-.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,760px);gap:56px;align-items:start}
+.pp{display:grid;grid-template-columns:minmax(360px,2fr) minmax(0,3fr);gap:48px;align-items:start}
 .pp .ptext h1{margin:0 0 18px}
-.pp .ptext p{margin:0 0 20px;font:400 22px/34px "Cormorant Garamond",serif;max-width:560px}
-.pp .pright{position:sticky;top:24px}
-.pp .styleme{margin:0 0 6px;text-align:center;font:italic 400 38px/42px "Cormorant Garamond",serif;animation:bob 2.6s ease-in-out infinite}
+.pp .ptext p{margin:0 0 20px;font:400 22px/34px "Cormorant Garamond",serif}
+.pp .pright{position:static}
+.pp .styleme{margin:0 0 2px;text-align:center;font:italic 400 38px/42px "Cormorant Garamond",serif;animation:bob 2.6s ease-in-out infinite}
 .pp.touched .styleme{animation:none}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.pp .dress{--item-long:150px;position:relative;width:100%;height:clamp(520px,calc(100vh - 300px),700px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.pp .dress .person{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:90%;width:auto;max-width:86%;object-fit:contain;object-position:center bottom;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pp .dress{--item-long:150px;position:relative;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pp .dress .person{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pp .person-placeholder{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:88%;width:min(70%,70vh);aspect-ratio:4/5;display:grid;place-items:center;padding:20px;text-align:center;background:var(--card);font:italic 400 18px/24px "Cormorant Garamond",serif;color:var(--sub)}
 .pp .it{position:absolute;margin:0;padding:0;cursor:grab;touch-action:none;transform:translate(-50%,-50%) rotate(var(--rot,0deg));transition:transform .35s var(--ease),filter .35s var(--ease);filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));-webkit-user-drag:none}
 .pp .it img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -225,8 +225,7 @@ h1,h2{font-weight:500}
  .about>.film .vid{max-width:none}
  .pp{grid-template-columns:1fr;gap:24px}
  .pp .pright{position:static}
- .pp .ptext p{font-size:19px;line-height:30px}
- .pp .dress{--item-long:120px;height:560px;min-height:0}
+ .pp .dress{--item-long:120px}
  .pp .styleme{font-size:32px;line-height:36px}
 }
 @media(min-width:801px) and (max-width:1240px){.row.dura figure.ambient img,.row.dura figure.ambient video{max-height:280px}.row.dura figure.ambient .ph{height:280px}}

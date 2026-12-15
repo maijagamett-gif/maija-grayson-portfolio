@@ -1,5 +1,5 @@
 import { blobReady, readContent, requireStudio, writeContent } from '../../lib/studio.js';
-import { applyV6Updates, applyV7Updates, applyV71Updates } from '../../lib/content-migrations.js';
+import { applyV6Updates, applyV7Updates, applyV71Updates, applyV72Updates } from '../../lib/content-migrations.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -10,7 +10,8 @@ export default async function handler(req, res) {
       const v6Changed = applyV6Updates(content);
       const v7Changed = applyV7Updates(content);
       const v71Changed = applyV71Updates(content);
-      const changed = v6Changed || v7Changed || v71Changed;
+      const v72Changed = applyV72Updates(content);
+      const changed = v6Changed || v7Changed || v71Changed || v72Changed;
       if (changed && blobReady()) await writeContent(content);
       return res.status(200).json(content);
     }

@@ -88,22 +88,41 @@
     const box=document.querySelector('#dress'),pp=document.querySelector('#pp');if(!box)return;
     const els=[...box.querySelectorAll('.it')],state=[];let z=10;
     const long=()=>parseFloat(getComputedStyle(box).getPropertyValue('--item-long'))||150;
-    const size=(el,i)=>{const img=el.querySelector('img'),w=Number(img.naturalWidth||img.width),h=Number(img.naturalHeight||img.height),L=long();if(w&&h){el.style.width=`${w>=h?L:L*w/h}px`;el.style.height=`${w>=h?L*h/w:L}px`}place(i)};
-    function place(i,scale=1){
-      const el=els[i],r=box.getBoundingClientRect(),s=state[i],w=el.offsetWidth||long(),h=el.offsetHeight||long(),angle=(s.rot||0)*Math.PI/180;
+    function size(el){
+      const img=el.querySelector('img'),w=Number(img.naturalWidth||img.getAttribute('width')),h=Number(img.naturalHeight||img.getAttribute('height')),L=long();
+      if(w&&h){el.style.width=`${w>=h?L:L*w/h}px`;el.style.height=`${w>=h?L*h/w:L}px`}
+    }
+    function place(i,scale=1,resetSlot=false){
+      const el=els[i],s=state[i];
+      if(!el.style.width)return;
+      const r=box.getBoundingClientRect();
+      if(r.width<200||r.height<50)return;
+      if(resetSlot&&!s.moved){s.fx=s.sx;s.fy=s.sy}
+      const w=el.offsetWidth,h=el.offsetHeight,angle=(s.rot||0)*Math.PI/180;
       const hw=(Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*h)*scale/2,hh=(Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h)*scale/2;
       const x=Math.min(Math.max(s.fx*r.width,hw),Math.max(hw,r.width-hw)),y=Math.min(Math.max(s.fy*r.height,hh),Math.max(hh,r.height-hh));
       el.style.left=`${x}px`;el.style.top=`${y}px`;s.fx=x/r.width;s.fy=y/r.height;
     }
-    els.forEach((el,i)=>{const slot=PASSION_SLOTS[i%PASSION_SLOTS.length];state.push({fx:(slot[0]+(i>=PASSION_SLOTS.length?3:0))/100,fy:slot[1]/100,rot:slot[2]});el.style.setProperty('--rot',`${slot[2]}deg`);el.style.zIndex=z++;const img=el.querySelector('img');if(img.complete&&img.naturalWidth)size(el,i);else img.addEventListener('load',()=>size(el,i),{once:true})});
-    addEventListener('resize',()=>els.forEach((el,i)=>size(el,i)));
+    const reflow=()=>{els.forEach(size);els.forEach((_,i)=>place(i,1,true))};
     els.forEach((el,i)=>{
-      el.addEventListener('pointerdown',event=>{if(event.button!==undefined&&event.button!==0)return;event.preventDefault();el.setPointerCapture(event.pointerId);pp.classList.add('touched');el.classList.add('drag');el.style.zIndex=++z;state[i].rot=0;el.style.setProperty('--rot','0deg');
+      const slot=PASSION_SLOTS[i%PASSION_SLOTS.length],sx=(slot[0]+(i>=PASSION_SLOTS.length?3:0))/100,sy=slot[1]/100;
+      state.push({sx,sy,fx:sx,fy:sy,rot:slot[2],moved:false});el.style.setProperty('--rot',`${slot[2]}deg`);el.style.zIndex=z++;size(el);
+      el.querySelector('img').addEventListener('load',reflow,{once:true});
+    });
+    const person=box.querySelector('.person');
+    if(person){
+      if(person.complete&&person.naturalWidth)requestAnimationFrame(reflow);
+      else person.addEventListener('load',()=>requestAnimationFrame(reflow),{once:true});
+    }
+    reflow();
+    addEventListener('resize',reflow);
+    els.forEach((el,i)=>{
+      el.addEventListener('pointerdown',event=>{if(event.button!==undefined&&event.button!==0)return;event.preventDefault();el.setPointerCapture(event.pointerId);pp.classList.add('touched');el.classList.add('drag');el.style.zIndex=++z;state[i].rot=0;state[i].moved=true;el.style.setProperty('--rot','0deg');
         const move=pointer=>{const r=box.getBoundingClientRect();state[i].fx=(pointer.clientX-r.left)/r.width;state[i].fy=(pointer.clientY-r.top)/r.height;place(i,1.12)};
         const finish=()=>{el.classList.remove('drag');place(i);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',finish);el.removeEventListener('pointercancel',finish)};
         el.addEventListener('pointermove',move);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
       });
-      el.addEventListener('keydown',event=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];if(!d)return;event.preventDefault();pp.classList.add('touched');const r=box.getBoundingClientRect(),step=event.shiftKey?48:12;state[i].fx+=d[0]*step/r.width;state[i].fy+=d[1]*step/r.height;el.style.zIndex=++z;place(i)});
+      el.addEventListener('keydown',event=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];if(!d)return;event.preventDefault();pp.classList.add('touched');state[i].moved=true;const r=box.getBoundingClientRect(),step=event.shiftKey?48:12;state[i].fx+=d[0]*step/r.width;state[i].fy+=d[1]*step/r.height;el.style.zIndex=++z;place(i)});
     });
   }
   function drawPassionProject(){
