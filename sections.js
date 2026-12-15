@@ -83,7 +83,7 @@
     };
     page.innerHTML=`<div class="split">${makeSide(data.labels.photographyProjects,items)}<div class="stage" id="stage"></div></div>`;wireSide(items,render);render(items[0]);
   }
-  const PASSION_SLOTS=data.PASSION_SLOTS||[[12,14,-8],[88,12,7],[24,28,6],[76,30,-9],[11,44,-5],[89,46,10],[25,60,8],[75,62,-6],[12,76,-10],[88,78,5],[26,91,-7],[74,92,7],[50,5,-4],[22,5,9],[78,5,-9],[8,60,12]];
+  const PASSION_SLOTS=[[12,14,-8],[88,12,7],[24,28,6],[76,30,-9],[11,44,-5],[89,46,10],[25,60,8],[75,62,-6],[12,76,-10],[88,78,5],[26,91,-7],[74,92,7],[50,5,-4],[22,5,9],[78,5,-9],[8,60,12]];
   function initDress(){
     const box=document.querySelector('#dress'),pp=document.querySelector('#pp');if(!box)return;
     const els=[...box.querySelectorAll('.it')],state=[];let z=10;
