@@ -214,6 +214,7 @@ h1,h2{font-weight:500}
 @media(max-width:800px){
  .row.dura{gap:16px;flex-wrap:wrap}
  .row.dura figure.social{flex:0 0 100%}
+ .row.dura figure.ambient{flex:0 0 calc(50% - 8px);max-width:calc(50% - 8px)}
  .row.dura figure.social .row-video{height:min(300px,50vh)}
  .row.dura figure.social .ph{height:min(300px,50vh)}
  .row.dura figure.ambient img,.row.dura figure.ambient video{max-height:150px}
