@@ -100,7 +100,8 @@
       if(resetSlot&&!s.moved){s.fx=s.sx;s.fy=s.sy}
       const w=el.offsetWidth,h=el.offsetHeight,angle=(s.rot||0)*Math.PI/180;
       const hw=(Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*h)*scale/2,hh=(Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h)*scale/2;
-      const x=Math.min(Math.max(s.fx*r.width,hw),Math.max(hw,r.width-hw)),y=Math.min(Math.max(s.fy*r.height,hh),Math.max(hh,r.height-hh));
+      const topB=-box.offsetTop;
+      const x=Math.min(Math.max(s.fx*r.width,hw),r.width-hw),y=Math.min(Math.max(s.fy*r.height,topB+hh),r.height-hh);
       el.style.left=`${x}px`;el.style.top=`${y}px`;s.fx=x/r.width;s.fy=y/r.height;
     }
     const reflow=()=>{els.forEach(size);els.forEach((_,i)=>place(i,1,true))};
